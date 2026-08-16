@@ -1,0 +1,35 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Acme Accounts API", "version": "2.0.0" },
+  "servers": [{ "url": "https://api.acme.test/v2" }],
+  "paths": {
+    "/accounts/{id}": {
+      "get": {
+        "operationId": "getCustomer",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "state", "in": "query", "x-patchpilot-renamed-from": "status", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Account" } } } } }
+      }
+    },
+    "/accounts": {
+      "post": {
+        "operationId": "createCustomer",
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateAccount" } } } },
+        "responses": { "201": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Account" } } } } }
+      }
+    }
+  },
+  "components": { "schemas": {
+    "CreateAccount": { "type": "object", "required": ["display_name", "source"], "properties": {
+      "display_name": { "type": "string", "x-patchpilot-renamed-from": "name" },
+      "source": { "type": "string", "x-patchpilot-default": "api" }
+    } },
+    "Account": { "type": "object", "properties": {
+      "id": { "type": "string" },
+      "display_name": { "type": "string", "x-patchpilot-renamed-from": "full_name" },
+      "service_tier": { "type": "string", "x-patchpilot-renamed-from": "plan" }
+    } }
+  } }
+}

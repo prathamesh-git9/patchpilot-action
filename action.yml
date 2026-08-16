@@ -1,0 +1,103 @@
+name: PatchPilot API Migration
+description: Turn OpenAPI breaking changes into validated client patches and migration artifacts.
+author: PatchPilot
+
+inputs:
+  spec:
+    description: Current OpenAPI 3.x JSON or YAML path. In PR mode, PatchPilot reads its previous version from the base commit.
+    required: false
+  base_sha:
+    description: Full base commit SHA. Defaults to the pull request event base SHA.
+    required: false
+  old_spec:
+    description: Previous OpenAPI 3.x JSON or YAML path for explicit-file mode.
+    required: false
+  new_spec:
+    description: New OpenAPI 3.x JSON or YAML path for explicit-file mode.
+    required: false
+  repo:
+    description: Client source directory to analyze, relative to the workspace.
+    required: false
+    default: .
+  output_dir:
+    description: Directory for the audit report, patch, and ZIP bundle.
+    required: false
+    default: patchpilot-artifacts
+  project_name:
+    description: Project label written into the migration manifest.
+    required: false
+  apply:
+    description: Apply validated changes to the checked-out workspace.
+    required: false
+    default: 'false'
+  fail_on_manual:
+    description: Fail after generating artifacts when a change needs manual migration.
+    required: false
+    default: 'true'
+  fail_on_invalid:
+    description: Fail after generating artifacts when a source patch does not parse.
+    required: false
+    default: 'true'
+  comment:
+    description: Create or update one PatchPilot report comment on the pull request.
+    required: false
+    default: 'false'
+  github_token:
+    description: GitHub token used only when comment is true.
+    required: false
+  pr_number:
+    description: Pull request number. Defaults to the pull request event payload.
+    required: false
+  manifest:
+    description: Provider-signed PatchPilot migration manifest, relative to the workspace.
+    required: false
+  provider_public_key:
+    description: Pinned Ed25519 provider public key in PEM format, relative to the workspace.
+    required: false
+  provider_public_key_base64:
+    description: Base64 PEM public key from a protected repository variable; preferred for untrusted pull requests.
+    required: false
+  require_signed_manifest:
+    description: Fail unless the contract migration has a valid, unexpired provider signature pinned by provider_public_key_base64.
+    required: false
+    default: 'false'
+
+outputs:
+  breaking_changes:
+    description: Number of contract changes found.
+  safe_changes:
+    description: Number of provider-authored safe contract changes.
+  manual_changes:
+    description: Number of contract changes requiring manual migration.
+  patched_files:
+    description: Number of files with generated patches.
+  applied_files:
+    description: Number of files written when apply is enabled.
+  comparison_mode:
+    description: Either git-base or explicit-files.
+  base_sha:
+    description: Base commit used in PR mode, otherwise empty.
+  report:
+    description: Absolute path to audit-report.json.
+  patch:
+    description: Absolute path to migration.patch.
+  bundle:
+    description: Absolute path to migration-bundle.zip.
+  comment_action:
+    description: Whether the pull request comment was created, updated, or skipped.
+  comment_url:
+    description: URL of the created or updated pull request comment.
+  trust_status:
+    description: Provider trust state - verified, verified-workspace-key, or unverified.
+  provider:
+    description: Verified provider name, otherwise empty.
+  key_id:
+    description: Verified provider signing key ID, otherwise empty.
+
+runs:
+  using: node24
+  main: dist/index.js
+
+branding:
+  icon: git-pull-request
+  color: green

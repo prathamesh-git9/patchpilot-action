@@ -1,0 +1,28 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Acme Customers API", "version": "1.0.0" },
+  "servers": [{ "url": "https://api.acme.test/v1" }],
+  "paths": {
+    "/customers/{id}": {
+      "get": {
+        "operationId": "getCustomer",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Customer" } } } } }
+      }
+    },
+    "/customers": {
+      "post": {
+        "operationId": "createCustomer",
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateCustomer" } } } },
+        "responses": { "201": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Customer" } } } } }
+      }
+    }
+  },
+  "components": { "schemas": {
+    "CreateCustomer": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" } } },
+    "Customer": { "type": "object", "properties": { "id": { "type": "string" }, "full_name": { "type": "string" }, "plan": { "type": "string" } } }
+  } }
+}
