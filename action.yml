@@ -61,6 +61,27 @@ inputs:
     description: Fail unless the contract migration has a valid, unexpired provider signature pinned by provider_public_key_base64.
     required: false
     default: 'false'
+  old_spec_url:
+    description: Hash-pinned previous contract URL for provider campaign mode; GitHub asset hosts only.
+    required: false
+  old_spec_sha256:
+    description: SHA-256 digest for old_spec_url.
+    required: false
+  new_spec_url:
+    description: Hash-pinned new contract URL for provider campaign mode; GitHub asset hosts only.
+    required: false
+  new_spec_sha256:
+    description: SHA-256 digest for new_spec_url.
+    required: false
+  manifest_url:
+    description: Hash-pinned provider manifest URL for provider campaign mode; GitHub asset hosts only.
+    required: false
+  manifest_sha256:
+    description: SHA-256 digest for manifest_url.
+    required: false
+  provider:
+    description: Provider name expected in the signed campaign manifest.
+    required: false
 
 outputs:
   breaking_changes:
