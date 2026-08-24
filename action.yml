@@ -69,6 +69,8 @@ outputs:
     description: Number of provider-authored safe contract changes.
   manual_changes:
     description: Number of contract changes requiring manual migration.
+  coverage_gaps:
+    description: Number of operations or safe changes PatchPilot could not map with supported evidence.
   patched_files:
     description: Number of files with generated patches.
   applied_files:
