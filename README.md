@@ -25,7 +25,7 @@ steps:
     with:
       fetch-depth: 0
       persist-credentials: false
-  - uses: prathamesh-git9/patchpilot-action@v0.18.0
+  - uses: prathamesh-git9/patchpilot-action@v0.19.0
     id: patchpilot
     with:
       spec: api/openapi.yaml
